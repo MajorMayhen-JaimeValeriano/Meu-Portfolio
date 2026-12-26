@@ -238,3 +238,32 @@ button { font: inherit; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+
+/* Detalhes dos projetos: separadores, galeria e ligação de download */
+.dialog-content { max-height: min(82vh, 820px); overflow-y: auto; }
+.dialog-lead { margin: -7px 0 22px; color: var(--accent-bright); font-size: .82rem; font-weight: 700; }
+.dialog-tabs { display: flex; gap: 7px; padding: 6px; margin: 0 0 22px; border: 1px solid var(--border); border-radius: 9px; background: var(--bg-soft); }
+.dialog-tab { flex: 1; padding: 9px 8px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); cursor: pointer; font-size: .72rem; font-weight: 800; }
+.dialog-tab.active { background: var(--accent-soft); color: var(--accent-bright); box-shadow: inset 0 0 0 1px rgba(59,130,246,.25); }
+.dialog-panel[hidden], .dialog-tab[hidden] { display: none !important; }
+.dialog-panel > p { color: var(--muted); font-size: .85rem; line-height: 1.85; }
+.dialog-subheading { margin-top: 24px; margin-bottom: 10px; font-size: .9rem; }
+.dialog-features { display: grid; gap: 8px; padding-left: 19px; color: var(--muted); font-size: .78rem; line-height: 1.65; }
+.dialog-features li::marker { color: var(--accent); }
+.dialog-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.gallery-item { position: relative; overflow: hidden; display: block; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-soft); }
+.gallery-item img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 19; object-fit: contain; background: #eef0f5; transition: transform .25s; }
+.gallery-item:hover img { transform: scale(1.025); }
+.gallery-item span { display: block; padding: 8px 10px; color: var(--muted-strong); font-size: .65rem; }
+.download-panel { display: flex; flex-direction: column; align-items: flex-start; padding: 20px 4px 8px; }
+.download-symbol { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 17px; border-radius: 13px; background: var(--accent-soft); color: var(--accent-bright); font-size: 1.8rem; }
+.download-panel h3 { font-size: 1.15rem; }
+.download-panel p { margin-top: 8px; color: var(--muted); font-size: .82rem; line-height: 1.8; }
+.download-button { margin-top: 20px; }
+.download-panel small { margin-top: 15px; color: var(--muted); font-size: .66rem; line-height: 1.7; }
+@media (max-width: 520px) {
+  .dialog-content { padding: 30px 20px 24px; }
+  .dialog-gallery { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .dialog-tab { font-size: .66rem; }
+}
