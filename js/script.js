@@ -112,13 +112,50 @@
   });
 
   // Modal nativo: fecha com botão, Escape ou clique fora.
+  function activateDialogTab(tabName) {
+    document.querySelectorAll(".dialog-tab").forEach(button => {
+      const active = button.dataset.tab === tabName;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-selected", String(active));
+      button.tabIndex = active ? 0 : -1;
+    });
+    document.querySelectorAll(".dialog-panel").forEach(panel => {
+      const active = panel.id === `panel${tabName.charAt(0).toUpperCase()}${tabName.slice(1)}`;
+      panel.hidden = !active;
+      panel.classList.toggle("active", active);
+    });
+  }
+
   function openProject(project) {
     document.getElementById("dialogCategory").textContent = project.categoryLabel || "PROJETO";
     document.getElementById("dialogTitle").textContent = project.title;
+    document.getElementById("dialogSubtitle").textContent = project.subtitle || "";
     document.getElementById("dialogDescription").textContent = project.details || project.description;
     document.getElementById("dialogStatus").textContent = `Estado: ${project.status}`;
+
     const techContainer = document.getElementById("dialogTech");
     techContainer.innerHTML = (project.technologies || []).map(tech => `<span>${escapeHTML(tech)}</span>`).join("");
+
+    const features = document.getElementById("dialogFeatures");
+    features.innerHTML = (project.features || []).map(feature => `<li>${escapeHTML(feature)}</li>`).join("");
+    document.querySelector(".dialog-subheading").hidden = !(project.features && project.features.length);
+    features.hidden = !(project.features && project.features.length);
+
+    const gallery = document.getElementById("dialogGallery");
+    gallery.innerHTML = (project.gallery || []).map((item, index) => `
+      <a class="gallery-item" href="${escapeHTML(item.src)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir imagem ${index + 1} em tamanho completo">
+        <img src="${escapeHTML(item.src)}" alt="${escapeHTML(item.alt || project.title)}" loading="lazy">
+        <span>Imagem ${index + 1} ↗</span>
+      </a>`).join("");
+
+    document.getElementById("tabGallery").hidden = !(project.gallery && project.gallery.length);
+    document.getElementById("tabDownload").hidden = !project.downloadUrl;
+
+    const downloadLink = document.getElementById("dialogDownloadLink");
+    downloadLink.href = project.downloadUrl || "#";
+    downloadLink.hidden = !project.downloadUrl;
+
+    activateDialogTab("overview");
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
   }
@@ -128,6 +165,23 @@
     if (!button) return;
     const project = projects.find(item => item.id === button.dataset.projectId);
     if (project) openProject(project);
+  });
+
+  document.getElementById("dialogTabs").addEventListener("click", event => {
+    const button = event.target.closest("[data-tab]");
+    if (button && !button.hidden) activateDialogTab(button.dataset.tab);
+  });
+
+  document.getElementById("dialogTabs").addEventListener("keydown", event => {
+    if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    const visibleTabs = Array.from(document.querySelectorAll(".dialog-tab")).filter(tab => !tab.hidden);
+    const current = visibleTabs.indexOf(document.activeElement);
+    if (current < 0) return;
+    event.preventDefault();
+    const direction = event.key === "ArrowRight" ? 1 : -1;
+    const next = visibleTabs[(current + direction + visibleTabs.length) % visibleTabs.length];
+    next.focus();
+    activateDialogTab(next.dataset.tab);
   });
 
   document.getElementById("dialogClose").addEventListener("click", () => dialog.close());
