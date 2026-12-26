@@ -176,9 +176,31 @@
       <button class="dialog-close" id="dialogClose" type="button" aria-label="Fechar detalhes">×</button>
       <p class="eyebrow" id="dialogCategory">PROJETO</p>
       <h2 id="dialogTitle"></h2>
-      <p id="dialogDescription"></p>
-      <div class="dialog-tech" id="dialogTech"></div>
-      <p class="dialog-status" id="dialogStatus"></p>
+      <p class="dialog-lead" id="dialogSubtitle"></p>
+      <div class="dialog-tabs" id="dialogTabs" role="tablist" aria-label="Informações do projeto">
+        <button class="dialog-tab active" type="button" role="tab" id="tabOverview" aria-selected="true" aria-controls="panelOverview" data-tab="overview">Visão geral</button>
+        <button class="dialog-tab" type="button" role="tab" id="tabGallery" aria-selected="false" aria-controls="panelGallery" data-tab="gallery">Imagens</button>
+        <button class="dialog-tab" type="button" role="tab" id="tabDownload" aria-selected="false" aria-controls="panelDownload" data-tab="download">Download</button>
+      </div>
+      <section class="dialog-panel active" id="panelOverview" role="tabpanel" aria-labelledby="tabOverview">
+        <p id="dialogDescription"></p>
+        <h3 class="dialog-subheading">Funcionalidades</h3>
+        <ul class="dialog-features" id="dialogFeatures"></ul>
+        <div class="dialog-tech" id="dialogTech"></div>
+        <p class="dialog-status" id="dialogStatus"></p>
+      </section>
+      <section class="dialog-panel" id="panelGallery" role="tabpanel" aria-labelledby="tabGallery" hidden>
+        <div class="dialog-gallery" id="dialogGallery"></div>
+      </section>
+      <section class="dialog-panel" id="panelDownload" role="tabpanel" aria-labelledby="tabDownload" hidden>
+        <div class="download-panel">
+          <span class="download-symbol">↓</span>
+          <h3>Experimenta o StreamList</h3>
+          <p>O botão abaixo abre a página externa onde o ficheiro de instalação está disponibilizado.</p>
+          <a class="button button-primary download-button" id="dialogDownloadLink" href="#" target="_blank" rel="noopener noreferrer">Baixar aplicação <span aria-hidden="true">↗</span></a>
+          <small>O download é feito no site externo. Confirma sempre a origem e as permissões do ficheiro antes de instalar.</small>
+        </div>
+      </section>
     </div>
   </dialog>
 </body>
